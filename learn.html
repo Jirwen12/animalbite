@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniBite | Complete Animal Bite Center Solution</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-hover: #2563eb;
+            --dark-blue: #1e3a8a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-main: #475569;
+            --text-heading: #0f172a;
+            --border-color: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles & Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* UPDATED LOGO CSS */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            max-height: 50px; /* Adjust this number to make your logo bigger or smaller */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary-blue);
+            color: var(--bg-white);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--bg-white);
+        }
+
+        /* Layout Utilities */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-light);
+            text-align: center;
+            padding: 8rem 5%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-heading);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            color: var(--text-main);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* About Us Split Layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--text-heading);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-icon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .about-icon-box i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .about-icon-box h4 {
+            color: var(--text-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--bg-white);
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+            border-color: var(--primary-blue);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            background: #eff6ff;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .feature-card h3 {
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* How It Works (Steps) */
+        .steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .step-item {
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--text-heading);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .step-item h3 {
+            color: var(--text-heading);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: var(--bg-light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            background-color: var(--bg-white);
+            border-radius: 4px;
+        }
+
+        summary {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-heading);
+            font-size: 1.1rem;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            font-family: "Font Awesome 6 Free";
+            content: '\f067';
+            font-weight: 900;
+            color: var(--primary-blue);
+        }
+
+        details[open] summary::after {
+            content: '\f068';
+        }
+
+        .faq-content {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--text-main);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer & Contact */
+        footer {
+            background-color: var(--text-heading);
+            color: var(--bg-white);
+            padding: 5rem 5% 2rem 5%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem auto;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 4rem;
+        }
+
+        .footer-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            background-color: #1e293b;
+            color: white;
+            font-family: inherit;
+        }
+
+        .contact-form input::placeholder, .contact-form textarea::placeholder {
+            color: #64748b;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="OmniBite Logo">
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#workflow">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a href="#contact" class="btn">Book Demo <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+
+    <section class="hero fade-in-up">
+        <h1>Modernize Your Animal Bite Care</h1>
+        <p>OmniBite is a flat, responsive, and digital-first system solution designed to replace outdated paper records and streamline clinic operations from patient intake to the final vaccine dose.</p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn">Explore Platform</a>
+            <a href="#contact" class="btn btn-outline">Contact Sales</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-grid fade-in-up">
+            <div class="about-text">
+                <h3>Our Mission</h3>
+                <h2>Dedicated to seamless clinic administration.</h2>
+                <p>We built OmniBite specifically for animal bite centers. Our goal is to eliminate the administrative friction of manual tracking so healthcare professionals can focus entirely on patient care. OmniBite acts as your centralized hub, ensuring accuracy, security, and efficiency.</p>
+            </div>
+            <div class="about-icon-grid">
+                <div class="about-icon-box">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                    <h4>Digital First</h4>
+                    <p>Transition smoothly from paper logs to a secure digital database.</p>
+                </div>
+                <div class="about-icon-box">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <h4>Time Saving</h4>
+                    <p>Cut down administrative hours with automated scheduling.</p>
+                </div>
+                <div class="about-icon-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <h4>Data Security</h4>
+                    <p>Patient records are encrypted and role-protected.</p>
+                </div>
+                <div class="about-icon-box">
+                    <i class="fa-solid fa-file-export"></i>
+                    <h4>Easy Reporting</h4>
+                    <p>Generate health department reports in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header fade-in-up">
+            <h2>Core Features</h2>
+            <p>Everything you need to run your clinic efficiently, housed in one responsive, easy-to-use interface.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card fade-in-up">
+                <i class="fa-solid fa-users"></i>
+                <h3>Seamless Patient Records</h3>
+                <p>Maintain digital profiles linking patient history, bite incident details, and prescribed treatment plans in a searchable dashboard.</p>
+            </div>
+            <div class="feature-card fade-in-up">
+                <i class="fa-solid fa-syringe"></i>
+                <h3>PEP Treatment Tracking</h3>
+                <p>Post-exposure prophylaxis management made easy. Automate scheduling and reminders to ensure zero missed Day 3, 7, 14, or 28 doses.</p>
+            </div>
+            <div class="feature-card fade-in-up">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>Real-Time Analytics</h3>
+                <p>Generate dynamic reports on clinic metrics, map localized bite trends, and easily export data for public health authorities.</p>
+            </div>
+            <div class="feature-card fade-in-up">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>Inventory Management</h3>
+                <p>Track ERIG, HRIG, and vaccine vials. Receive automated dashboard alerts when medical stock is running low.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow">
+        <div class="section-header fade-in-up">
+            <h2>How OmniBite Works</h2>
+            <p>A streamlined workflow designed for high-traffic clinics.</p>
+        </div>
+
+        <div class="steps fade-in-up">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <h3>Register Incident</h3>
+                <p>Log the patient's details, animal type, bite severity, and exposure category into the system upon arrival.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <h3>System Schedules PEP</h3>
+                <p>OmniBite automatically calculates the return dates for vaccines based on the initial injection date.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <h3>Track & Report</h3>
+                <p>Monitor daily expected patients and generate monthly statistical reports with a single click.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="section-header fade-in-up">
+            <h2>Frequently Asked Questions</h2>
+            <p>Find answers about how OmniBite integrates into your daily workflow.</p>
+        </div>
+
+        <div class="faq-container fade-in-up">
+            <details>
+                <summary>What platforms does OmniBite support?</summary>
+                <div class="faq-content">
+                    OmniBite is a responsive web-based application. It runs smoothly on any modern browser across your clinic's desktops, laptops, and tablets without needing local installations.
+                </div>
+            </details>
+
+            <details>
+                <summary>How does the automated PEP tracking work?</summary>
+                <div class="faq-content">
+                    Once an initial dosage date is entered, the system automatically calculates the required return dates based on standard protocols, flagging patients due for their next shots on your daily dashboard.
+                </div>
+            </details>
+
+            <details>
+                <summary>Can multiple staff members use it at once?</summary>
+                <div class="faq-content">
+                    Yes. OmniBite supports multiple user accounts with role-based access. Doctors, nurses, and admin staff can log in simultaneously with permissions tailored to their roles.
+                </div>
+            </details>
+
+            <details>
+                <summary>Is the patient data secure?</summary>
+                <div class="faq-content">
+                    Yes. OmniBite utilizes secure database practices to ensure only authorized clinic staff can view sensitive medical information, protecting patient privacy.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid fade-in-up">
+            <div class="footer-info">
+                <h2>Ready to modernize your clinic?</h2>
+                <p>Join our beta testing program today. Leave us your details and our team will get in touch to set up a personalized demo of the OmniBite system.</p>
+                <p><i class="fa-solid fa-user" style="margin-right: 10px;"></i> Jirwen Palaje, Lead Developer</p>
+                <p><i class="fa-solid fa-envelope" style="margin-right: 10px;"></i> <a href="mailto:palajejirwen@gmail.com" style="color: inherit; text-decoration: none;">palajejirwen@gmail.com</a></p>
+            </div>
+            
+            <form class="contact-form" onsubmit="sendEmail(event)">
+                <input type="text" id="senderName" placeholder="Clinic Name or Your Name" required>
+                <input type="email" id="senderEmail" placeholder="Email Address" required>
+                <textarea id="senderMessage" rows="4" placeholder="Tell me about your clinic's needs..." required></textarea>
+                <button type="submit" class="btn" style="justify-content: center;">Send Request</button>
+            </form>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 OmniBite Systems by Jirwen Palaje. All rights reserved. Designed for modern bite centers.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // Email Redirect Function
+        function sendEmail(event) {
+            event.preventDefault(); 
+            
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const message = document.getElementById('senderMessage').value;
+            
+            const targetEmail = "palajejirwen@gmail.com";
+            
+            const subject = encodeURIComponent("OmniBite Beta Request from " + name);
+            const body = encodeURIComponent(
+                message + 
+                "\n\n-------------------------\n" +
+                "Sender Details:\n" +
+                "Name/Clinic: " + name + "\n" +
+                "Contact Email: " + email
+            );
+            
+            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
